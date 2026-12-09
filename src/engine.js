@@ -14,7 +14,7 @@ function buildTimeline() {
       if (b.sfx) EVENTS.push({ gT: g + t + 0.0005, type: 'sfx', name: b.sfx });
       if (b.text) {
         const p = CH[b.who] || CH.narr;
-        b.d = b.dur || estDur(b.say || b.text, (p.rate || 1) * (b.rate || 1));
+        b.d = (window.__DURS && window.__DURS[LINES.length]) || b.dur || estDur(b.say || b.text, (p.rate || 1) * (b.rate || 1));
         b.gT = g + t; b.gEnd = g + t + b.d; b.scene = sc;
         sc.lines.push(b); LINES.push(b);
         EVENTS.push({ gT: b.gT, type: 'line', line: b });
